@@ -82,20 +82,47 @@ function iniciar(B) {
     var li = el('li', '', p); if (B.duasCotas.indexOf(p) >= 0) { li.append(' '); li.append(el('small', '', '2 cotas')); }
     $('pessoas').appendChild(li);
   });
-  // Quem recebe o quê: as cotas de quem divide passam 1/35 para a dona do jogo de fora, e o jogo dela se divide igual.
-  function dividir(nosso, dela, real) {
-    var de = (B.parceiros || [])[0], fora = B.foraDaDivisao || [], cotas = function (p) { return B.duasCotas.indexOf(p) >= 0 ? 2 : 1; };
-    var juntas = B.pessoas.reduce(function (s, p) { return s + (fora.indexOf(p) < 0 ? cotas(p) : 0); }, 0), partes = juntas + 1, pote = nosso * juntas / B.cotas;
-    var valor = function (v) { return !v ? (real ? 'R$ 0' : 'não recebe') : real ? reais(v) : Math.floor(v).toLocaleString('pt-BR'); };
-    $('divisaobase').textContent = real ? 'Valores do resultado oficial.' : 'Exemplo em reais, com um prêmio de R$ 1 bilhão.';
+  // Divisão: a pessoa escolhe o nome, o jogo que ganhou e o prêmio. Quem divide passa 1/35 da cota para a dona do jogo de fora, e o jogo dela se divide em partes iguais.
+  var DE = B.parceiros[0], FORA = B.foraDaDivisao || [], PREMIOS = [1e6, 5e6, 1e7, 5e7, 1e8, 2.5e8, 5e8, 1e9];
+  var eu = '', caso = 'nosso', real = null, gente = B.pessoas.concat(DE.quem).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+  try { eu = localStorage.getItem('ricalias-eu') || ''; } catch (e) {} if (gente.indexOf(eu) < 0) eu = '';
+  function cotas(p) { return B.duasCotas.indexOf(p) >= 0 ? 2 : 1; }
+  var JUNTAS = B.pessoas.reduce(function (s, p) { return s + (FORA.indexOf(p) < 0 ? cotas(p) : 0); }, 0), PARTES = JUNTAS + 1;
+  function parteDe(p, premio) {
+    var so = FORA.indexOf(p) >= 0, n = p === DE.quem ? 1 : cotas(p);
+    if (so) return caso === 'nosso' ? premio * n / B.cotas : 0;
+    return (caso === 'nosso' ? premio * JUNTAS / B.cotas : premio) * n / PARTES;
+  }
+  function dinheiro(v) { return real ? reais(v) : 'R$ ' + Math.floor(v + 1e-6).toLocaleString('pt-BR'); }
+  function porque(p, premio) {
+    var n = cotas(p), cota = dinheiro(premio / B.cotas);
+    if (FORA.indexOf(p) >= 0) return caso === 'nosso' ? 'É a cota inteira, porque ' + p + ' não divide com a ' + DE.quem + '.' : p + ' não divide com a ' + DE.quem + ', então não entra neste prêmio.';
+    if (caso === 'dela') return 'O prêmio se divide em ' + PARTES + ' partes iguais.' + (n > 1 ? ' Com 2 cotas, são duas partes.' : '');
+    if (p === DE.quem) return 'É a soma de 1/' + PARTES + ' de cada uma das ' + JUNTAS + ' cotas que dividem com ela.';
+    return (n > 1 ? 'São 2 cotas de ' + cota + ', menos ' : 'A cota vale ' + cota + '. Saem ') + dinheiro(premio / B.cotas * n / PARTES) + ' para a ' + DE.quem + '.';
+  }
+  function dividir() {
+    var i = Number($('tamanho').value), premio = real ? real[caso] : PREMIOS[i];
+    var nome = premio >= 1e9 ? 'R$ 1 bilhão' : 'R$ ' + (premio / 1e6).toLocaleString('pt-BR') + (premio === 1e6 ? ' milhão' : ' milhões');
+    $('quem').value = eu; $('tamanho').hidden = !!real; $('tamanho').setAttribute('aria-valuetext', nome);
+    $('divisaobase').textContent = real ? 'Resultado oficial: prêmio de ' + reais(premio) + '.' : 'com um prêmio de ' + nome;
+    document.querySelectorAll('[data-caso]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.caso === caso); });
+    $('recebequem').textContent = eu ? eu + ' recebe' : 'Cada cota recebe';
+    $('recebe').textContent = dinheiro(parteDe(eu, premio)); $('porque').textContent = porque(eu, premio);
     $('partes').textContent = '';
-    B.pessoas.concat(de.quem).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).forEach(function (p) {
-      var ela = p === de.quem, so = fora.indexOf(p) >= 0, n = ela ? 1 : cotas(p), tr = el('tr'), th = el('th', '', p); th.scope = 'row';
-      if (ela || so || n > 1) th.append(el('small', '', ela ? 'tem jogo próprio' : so ? 'não divide com a ' + de.quem : n + ' cotas'));
-      tr.append(th, el('td', '', valor(so ? nosso * n / B.cotas : pote * n / partes)), el('td', '', so ? 'não recebe' : valor(dela * n / partes)));
-      $('partes').append(tr);
+    gente.forEach(function (p) {
+      var li = el('li'), b = el('button'), s = el('span', '', p); b.type = 'button'; b.dataset.quem = p; b.setAttribute('aria-pressed', p === eu);
+      if (p !== DE.quem && cotas(p) > 1) { s.append(' '); s.append(el('small', '', '2 cotas')); }
+      b.append(s, el('b', '', dinheiro(parteDe(p, premio)))); li.append(b); $('partes').append(li);
     });
   }
+  function souEu(p) { eu = p; try { localStorage.setItem('ricalias-eu', p); } catch (e) {} dividir(); }
+  gente.forEach(function (p) { var o = el('option', '', p); o.value = p; $('quem').append(o); });
+  $('quem').addEventListener('change', function () { souEu(this.value); });
+  $('tamanho').addEventListener('input', dividir);
+  document.querySelector('.qual').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { caso = b.dataset.caso; dividir(); } });
+  $('partes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { souEu(b.dataset.quem); scrollTo({ top: 0, behavior: 'smooth' }); } });
+  $('todas').open = matchMedia('(min-width:900px)').matches;
 
   function aviso(t) { $('aviso').textContent = t; }
   function aviso2(t) { $('aviso2').textContent = t; }
@@ -163,7 +190,9 @@ function iniciar(B) {
     });
 
     var pv = oficial && oficial.premios, nosso = pv ? [6, 5, 4].reduce(function (s, f) { return s + ganhou[f] * (pv[f] || 0); }, 0) : 0;
-    if (nosso || premioDela) dividir(nosso, premioDela, true); else dividir(B.premioEstimado, B.premioEstimado, false);
+    var novo = nosso || premioDela ? { nosso: nosso, dela: premioDela } : null;
+    if (novo && !real) caso = nosso ? 'nosso' : 'dela';
+    if (!$('partes').firstChild || JSON.stringify(novo) !== JSON.stringify(real)) { real = novo; dividir(); }
 
     var st, de;
     if (completo) {
