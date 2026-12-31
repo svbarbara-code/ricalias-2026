@@ -143,13 +143,18 @@ figure img{width:100%;height:auto;display:block;border-radius:14px}
 #pessoas small{color:var(--ouro);font-size:14px;margin-left:4px}
 /* divisão */
 .conta{display:grid;gap:26px;padding-top:12px}.escolhas{display:grid;gap:14px}
-.quemsou span{display:block;color:var(--suave);font-size:15px;margin-bottom:6px}
-.quemsou select{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;height:52px;padding:0 44px 0 16px;border:1px solid var(--linha);border-radius:14px;font:600 17px/1 Figtree;color:var(--claro);background:rgba(247,238,221,.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23edc478' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;cursor:pointer}
-.quemsou option{color:#100c29;background:#fff}
+#quem{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:10px 16px 10px 10px;border:1px solid var(--linha);border-radius:16px;background:rgba(247,238,221,.05)}
+#quemletra{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ouro);color:var(--tinta);font:500 24px/1 Bodoni,serif;flex:none}
+#quemnome{flex:1;font:600 18px/1.2 Figtree}#quem i{font:600 15px/1 Figtree;color:var(--ouro)}#quem.vazio i{display:none}
+#nomeslista{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+#nomeslista button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font:500 15px/40px Figtree;min-width:0;border-radius:12px;background:rgba(247,238,221,.07);white-space:nowrap}
+#nomeslista button[aria-pressed=true]{background:var(--ouro);color:var(--tinta);font-weight:600}
+@media(hover:hover){#quem:hover{border-color:var(--ouro)}#nomeslista button:not([aria-pressed=true]):hover{background:rgba(247,238,221,.16)}}
+@media(max-height:760px){#nomeslista{gap:6px}#nomeslista button{line-height:34px}}
 .qual{display:grid;grid-template-columns:1fr 1.2fr;padding:4px;border-radius:14px;background:rgba(247,238,221,.07)}
 .qual button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font:600 15px/1.2 Figtree;color:var(--suave);min-height:44px;padding:4px 6px;display:grid;place-items:center;border-radius:11px}
 .qual button[aria-pressed=true]{background:var(--ouro);color:var(--tinta)}
-.quemsou select:focus-visible,.qual button:focus-visible,#partes button:focus-visible,#todas summary:focus-visible{outline:2px solid var(--claro);outline-offset:2px}
+#quem:focus-visible,#nomeslista button:focus-visible,.qual button:focus-visible,#partes button:focus-visible,#todas summary:focus-visible{outline:2px solid var(--claro);outline-offset:2px}
 .recebe{text-align:center}.recebe p{margin:0}#recebequem{font-weight:600}#recebe.quantia{margin:4px 0 8px;font-size:calc(var(--L)*.125)}
 #porque{color:var(--suave);max-width:34ch;margin:0 auto;min-height:3.1em}
 #quantoganhou{text-align:center}#quantoganhou label{display:block}
@@ -213,9 +218,9 @@ td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .app .gente,.app .partilha,.app .registro{padding-top:8px}.app .registro dl{padding-top:12px}
 
 /* ajustes */
-#ajustes,#novosonho{border:0;padding:0;color:var(--claro);background:var(--folha);width:min(100vw,430px);max-width:none;margin:auto auto 0;border-radius:22px 22px 0 0;padding:20px 22px calc(26px + var(--sb))}
-#ajustes::backdrop,#novosonho::backdrop{background:rgba(5,4,18,.65)}
-#ajustes h2,#novosonho h2{font-size:30px;margin:0}
+#ajustes,#nomes,#novosonho{border:0;padding:0;color:var(--claro);background:var(--folha);width:min(100vw,430px);max-width:none;margin:auto auto 0;border-radius:22px 22px 0 0;padding:20px 22px calc(26px + var(--sb))}
+#ajustes::backdrop,#nomes::backdrop,#novosonho::backdrop{background:rgba(5,4,18,.65)}
+#ajustes h2,#nomes h2,#novosonho h2{font-size:30px;margin:0}
 .cabeca{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .cabeca button{all:unset;cursor:pointer;font:600 16px/44px Figtree;color:var(--ouro)}
 #ajustes li+li{border-top:1px solid var(--linha)}
@@ -239,7 +244,7 @@ td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @keyframes revelar{from{opacity:0;transform:scale(.94)}}
 .app #conteudo section.ativa{animation:chegar .22s ease-out}
 @keyframes chegar{from{opacity:0}}
-#ajustes[open],#novosonho[open]{animation:subir .28s cubic-bezier(.2,.8,.2,1)}
+#ajustes[open],#nomes[open],#novosonho[open]{animation:subir .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes subir{from{transform:translateY(100%)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -333,7 +338,8 @@ html.app #conteudo .registro h3{display:block;font:500 38px/1.1 Bodoni,serif;let
 html.app .registro dl{display:grid;grid-template-columns:auto 1fr;column-gap:26px;padding-top:4px}
 html.app .registro dt{line-height:27px;white-space:nowrap}
 /* ajustes */
-html.app #ajustes,html.app #novosonho{margin:auto;border-radius:22px;width:460px;padding:26px 30px}
+html.app #ajustes,html.app #nomes,html.app #novosonho{margin:auto;border-radius:22px;width:460px;padding:26px 30px}
+html.app #nomes{width:660px}#nomeslista{grid-template-columns:repeat(5,1fr)}
 @keyframes subir{from{opacity:0;transform:translateY(16px)}}
 }
 @media(min-width:900px) and (max-width:1199px){

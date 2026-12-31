@@ -104,7 +104,7 @@ function iniciar(B) {
   function dividir() {
     var i = Number($('tamanho').value), premio = real ? real[caso] : PREMIOS[i];
     var nome = premio >= 1e9 ? 'R$ 1 bilhão' : 'R$ ' + (premio / 1e6).toLocaleString('pt-BR') + (premio === 1e6 ? ' milhão' : ' milhões');
-    $('quem').value = eu; $('tamanho').hidden = !!real; $('tamanho').setAttribute('aria-valuetext', nome);
+    $('quemnome').textContent = eu || 'Escolha seu nome'; $('quemletra').textContent = eu ? eu.charAt(0) : '?'; $('quem').classList.toggle('vazio', !eu); $('tamanho').hidden = !!real; $('tamanho').setAttribute('aria-valuetext', nome);
     $('divisaobase').textContent = real ? 'Resultado oficial: prêmio de ' + reais(premio) + '.' : 'com um prêmio de ' + nome;
     document.querySelectorAll('[data-caso]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.caso === caso); });
     $('recebequem').textContent = eu ? eu + ' recebe' : 'Cada cota recebe';
@@ -117,8 +117,14 @@ function iniciar(B) {
     });
   }
   function souEu(p) { eu = p; try { localStorage.setItem('ricalias-eu', p); } catch (e) {} dividir(); }
-  gente.forEach(function (p) { var o = el('option', '', p); o.value = p; $('quem').append(o); });
-  $('quem').addEventListener('change', function () { souEu(this.value); });
+  gente.forEach(function (p) { var b = el('button', '', p); b.type = 'button'; b.dataset.quem = p; $('nomeslista').append(b); });
+  $('quem').addEventListener('click', function () {
+    $('nomeslista').childNodes.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.quem === eu); });
+    $('nomes').showModal(); ($('nomeslista').querySelector('[aria-pressed=true]') || $('nomeslista').firstChild).focus({ preventScroll: true });
+  });
+  $('nomeslista').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { souEu(b.dataset.quem); $('nomes').close(); } });
+  $('nomesfechar').addEventListener('click', function () { $('nomes').close(); });
+  $('nomes').addEventListener('click', function (e) { if (e.target === this) this.close(); });
   $('tamanho').addEventListener('input', dividir);
   document.querySelector('.qual').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { caso = b.dataset.caso; dividir(); } });
   $('partes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { souEu(b.dataset.quem); scrollTo({ top: 0, behavior: 'smooth' }); } });
