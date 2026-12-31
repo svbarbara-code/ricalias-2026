@@ -6,7 +6,7 @@ function abrir(r) { $('entrada').hidden = true; $('topo').innerHTML = r.topo; $(
 function pedir(msg) { $('entrada').hidden = false; $('erro').textContent = msg || ''; }
 // O conteúdo vem cifrado (dados.json). A senha do grupo abre, e o aparelho guarda só a chave.
 var CHAVE = 'ricalias-chave', b64 = function (t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); };
-async function baixar() { var r = await fetch('dados.json', { cache: 'no-cache' }); if (!r.ok) throw new Error('rede'); return r.json(); }
+async function baixar() { var r = await fetch(document.documentElement.dataset.dados || 'dados.json', { cache: 'no-cache' }); if (!r.ok) throw new Error('rede'); return r.json(); }
 async function decifrar(d, k) { var t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(d.iv) }, k, b64(d.dados)); return JSON.parse(new TextDecoder().decode(t)); }
 async function carregar() {
   var g = null; try { g = localStorage.getItem(CHAVE); } catch (e) {}
