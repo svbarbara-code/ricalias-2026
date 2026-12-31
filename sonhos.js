@@ -39,7 +39,7 @@
     var vistos = {};
     doGrupo.forEach(function (s) { vistos[s.id] = 1; $('posters').prepend(cartao(s)); });
     Object.keys(meus).forEach(function (id) { var s = valido(meus[id]); if (s && !vistos[id]) $('posters').prepend(cartao(s)); });
-    var li = novo && document.querySelector('#posters [data-id="' + CSS.escape(novo) + '"]'); if (li) { $('posters').prepend(li); TELAS.abrir('premio', 'sonhos'); }
+    var li = novo && document.querySelector('#posters [data-id="' + CSS.escape(novo) + '"]'); if (li) { $('posters').prepend(li); TELAS.abrir('sonhos'); }
   }
   function apagar(s, li, x) {
     if (x.dataset.certeza !== '1') { x.dataset.certeza = '1'; x.textContent = 'Toque de novo para apagar'; setTimeout(function () { x.dataset.certeza = ''; x.textContent = 'Apagar'; }, 4000); return; }

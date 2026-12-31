@@ -3,7 +3,7 @@
   'use strict';
   var h = document.documentElement, $ = function (id) { return document.getElementById(id); };
   var SIM = window !== window.top; if (SIM) h.classList.add('sim'); // aberto dentro de celular.html
-  var NOMES = { inicio: '', numeros: 'Números', premio: 'Prêmio', grupo: 'Grupo' };
+  var NOMES = { inicio: '', numeros: 'Números', premio: 'Prêmio', sonhos: 'Sonhos', grupo: 'Grupo' };
   var tela = 'inicio', rolagem = {}, instalar = null;
   function todos(s, f) { Array.prototype.forEach.call(document.querySelectorAll(s), f); }
   function pular(y) { scrollTo({ top: y, behavior: 'instant' }); }
@@ -42,7 +42,7 @@
   $('instalar').addEventListener('click', pedirInstalar);
 
   // Chamado pelo app.js depois da senha.
-  window.TELAS = { abrir: function (t, p) { parte(t, p); mostrar(t); }, pronto: function () {
+  window.TELAS = { abrir: mostrar, pronto: function () {
     h.classList.add('aberto'); parte('numeros', $('irmarcar').dataset.seg || 'jogos'); parte('grupo', 'ricas'); parte('premio', 'valor');
     $('linhainstalar').hidden = instalado();
     if (/iPhone|iPad|iPod/.test(navigator.userAgent)) $('passosandroid').hidden = true; else if (/Android/.test(navigator.userAgent)) $('passosiphone').hidden = true;

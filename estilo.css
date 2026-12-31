@@ -186,7 +186,7 @@ td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 #titulo{font-size:32px;line-height:1}
 #abrirajustes{all:unset;box-sizing:border-box;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;color:var(--suave);pointer-events:auto;border-radius:23px}
 #barra svg,#abas svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.app.aberto #abas{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:5;bottom:0;left:50%;width:var(--L);transform:translateX(-50%);height:var(--base);padding-bottom:var(--sb);background:var(--noite);border-top:1px solid var(--linha)}
+.app.aberto #abas{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:5;bottom:0;left:50%;width:var(--L);transform:translateX(-50%);height:var(--base);padding-bottom:var(--sb);background:var(--noite);border-top:1px solid var(--linha)}
 #abas button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 12px/1 Figtree;color:#8f86ae}
 #abas button[aria-current]{color:var(--ouro)}
 #abas button:focus-visible,#abrirajustes:focus-visible{outline:2px solid var(--ouro);outline-offset:-4px}
@@ -307,7 +307,7 @@ html.app .quantia{font-size:min(calc((100vw - var(--menu) - 2*var(--lado))/6),20
 html.app .so-app,html.app .valor label{font-size:22px}
 html.app .valor input{width:min(620px,100%);margin:18px 0}
 html.app #adicionar{width:auto}
-html.app #posters{grid-template-columns:repeat(3,1fr);gap:44px 28px}
+html.app #posters{grid-template-columns:repeat(2,1fr);gap:56px 40px}html.app figcaption b{font-size:26px}
 html.app #conteudo .receber.ativa:not(.oculta){padding-top:36px}
 html.app .bilhete{grid-template-columns:1fr auto}
 html.app .bilhete .corpo{padding:34px 44px 34px}html.app .bilhete p{font-size:20px}
