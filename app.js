@@ -140,8 +140,7 @@ function iniciar(B) {
     (B.parceiros || []).forEach(function (j) {
       var hits = j.n.filter(function (x) { return dez.indexOf(x) >= 0; }).length, p = premiosDoJogo(j.n.length, hits), ns = el('div', 'bolas');
       j.n.forEach(function (x) { ns.append(bola(x, dez.indexOf(x) >= 0 ? 'hit' : completo ? 'fora' : '')); });
-      $('parceiros').append(linha(j.nome + ', ' + reais(j.preco).replace(',00', ''), hits, plural(hits, 'acerto', 'acertos') + (NOMES[hits] ? ', ' + NOMES[hits] + '!' : ''), ns),
-        el('p', 'fino', 'Fora das 35 cotas. A divisão vale para quem combinar por escrito.'));
+      $('parceiros').append(linha(j.nome + ', ' + reais(j.preco).replace(',00', ''), hits, plural(hits, 'acerto', 'acertos') + (NOMES[hits] ? ', ' + NOMES[hits] + '!' : ''), ns));
       if (!tem) return;
       var v = oficial && oficial.premios, soma = [6, 5, 4].reduce(function (s, f) { return s + (p[f] || 0) * (v ? v[f] || 0 : 0); }, 0);
       extra.push('O jogo ' + j.dona + ' teve ' + plural(hits, 'acerto', 'acertos') + (soma ? ', prêmio total de ' + reais(soma) : '') + '.');
