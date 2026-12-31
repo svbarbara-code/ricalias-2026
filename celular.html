@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://servicebus2.caixa.gov.br https://loteriascaixa-api.herokuapp.com; base-uri 'none'; form-action 'none'; frame-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ricalias no celular</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="celular.css">
+<script src="celular.js" defer></script>
+</head>
+<body>
+<main>
+<div id="vaga"><div id="aparelho">
+  <div id="tela">
+    <div id="casa">
+      <svg id="fundo" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17123f"/><stop offset=".55" stop-color="#43305f"/><stop offset=".78" stop-color="#a56d6c"/><stop offset="1" stop-color="#edc478"/></linearGradient></defs>
+        <path fill="url(#g)" d="M0 0h393v690H0z"/>
+        <path fill="#2b2050" d="M0 640c60-46 120-40 190-8s140 20 203-6v80H0z"/>
+        <path fill="#120e33" d="M150 690c30-10 44-40 62-46 16-5 30 0 40 8 8-46 22-104 52-104 32 0 40 70 54 108 8 20 20 26 35 30v20H150z"/>
+        <path fill="#0e0b2b" d="M0 686h393v166H0z"/>
+      </svg>
+      <div id="icones">
+        <div class="app"><span class="i calendario"><small id="semana"></small><b id="dia"></b></span>Calendário</div>
+        <div class="app"><span class="i"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#cfe3ea" d="M0 0h60v60H0z"/><circle cx="42" cy="18" r="7" fill="#edc478"/><path fill="#5f8f86" d="m0 48 18-22 14 16 8-8 20 18v8H0z"/></svg></span>Fotos</div>
+        <div class="app"><span class="i"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#fbf7ee" d="M0 0h60v60H0z"/><path fill="#edc478" d="M0 0h60v15H0z"/><path stroke="#b9b2a4" stroke-width="2" d="M10 27h40M10 37h40M10 47h26"/></svg></span>Notas</div>
+        <button type="button" class="app" id="abrir"><span class="i"><img src="icon-192.png" alt=""></span>Ricalias</button>
+      </div>
+      <p id="dica">Toque no ícone do Ricalias</p>
+      <div id="doca" aria-hidden="true">
+        <span class="i"><svg viewBox="0 0 60 60"><path fill="#4fae72" d="M0 0h60v60H0z"/><path fill="#fff" d="M19 14c3-2 5-1 7 3l2 5c1 2 0 4-3 6 2 5 5 8 9 10 2-3 4-4 6-3l6 3c3 2 3 4 1 7-3 4-7 5-13 2-9-4-15-11-19-21-2-6-1-10 4-12z"/></svg></span>
+        <span class="i"><svg viewBox="0 0 60 60"><path fill="#4f86d9" d="M0 0h60v60H0z"/><circle cx="30" cy="30" r="19" fill="none" stroke="#fff" stroke-width="2.500"/><path fill="#fff" d="m41 19-7 15-15 7 7-15z"/></svg></span>
+        <span class="i"><svg viewBox="0 0 60 60"><path fill="#3fb562" d="M0 0h60v60H0z"/><path fill="#fff" d="M30 14c11 0 19 7 19 15s-8 15-19 15l-4-.4c-3 2-6 3-10 3 2-2 3-4 3-6-5-3-8-7-8-12 0-8 8-14.600 19-14.600z"/></svg></span>
+        <span class="i"><svg viewBox="0 0 60 60"><path fill="#d9566b" d="M0 0h60v60H0z"/><path fill="#fff" d="M24 17l20-4v25a6 5 0 1 1-4-4.700V22l-12 2.500V42a6 5 0 1 1-4-4.700z"/></svg></span>
+      </div>
+    </div>
+    <div id="janela" hidden>
+      <iframe id="quadro" title="Ricalias" src="./"></iframe>
+      <div id="abertura" aria-hidden="true"><img src="icon-192.png" alt=""></div>
+    </div>
+    <div id="status" aria-hidden="true"><b id="hora"></b><svg viewBox="0 0 78 14"><path fill="currentColor" d="M0 9h3v4H0zM5 6.500h3V13H5zM10 3.500h3V13h-3zM15 .5h3V13h-3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M26 5.500a9.500 9.500 0 0 1 13 0M29 8.800a5 5 0 0 1 7 0"/><circle cx="32.500" cy="11.800" r="1.500" fill="currentColor"/><rect x="47.500" y="1" width="25" height="12" rx="4" fill="none" stroke="currentColor" opacity=".5"/><rect x="49.500" y="3" width="19" height="8" rx="2.300" fill="currentColor"/><path fill="currentColor" opacity=".5" d="M74.500 5v4c1.300-.4 1.800-1.200 1.800-2s-.5-1.600-1.800-2z"/></svg></div>
+    <div id="ilha" aria-hidden="true"></div>
+    <button type="button" id="inicio" aria-label="Voltar para a tela inicial do celular" hidden></button>
+  </div>
+</div></div>
+<aside>
+  <h1>Ricalias no celular</h1>
+  <p>É o app de verdade, no tamanho de um iPhone. Toque, role e abra tudo.</p>
+  <div id="momentos" role="group" aria-label="Momento">
+    <button type="button" data-url="./" aria-pressed="true"><b>Hoje</b><span>Contagem até o sorteio</span></button>
+    <button type="button" data-url="./?teste=3099" aria-pressed="false"><b>Com resultado</b><span>Teste com o sorteio anterior</span></button>
+  </div>
+  <p class="nota">A barra branca embaixo volta para a tela inicial.</p>
+</aside>
+</main>
+</body>
+</html>
