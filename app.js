@@ -78,10 +78,20 @@ function iniciar(B) {
     });
     $('grade').appendChild(b);
   })(n);
-  B.pessoas.slice().sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).forEach(function (p) {
-    var li = el('li', '', p); if (B.duasCotas.indexOf(p) >= 0) { li.append(' '); li.append(el('small', '', '2 cotas')); }
-    $('pessoas').appendChild(li);
-  });
+  // Quem recebe o quê: as cotas de quem divide passam 1/35 para a dona do jogo de fora, e o jogo dela se divide igual.
+  function dividir(nosso, dela, real) {
+    var de = (B.parceiros || [])[0], fora = B.foraDaDivisao || [], cotas = function (p) { return B.duasCotas.indexOf(p) >= 0 ? 2 : 1; };
+    var juntas = B.pessoas.reduce(function (s, p) { return s + (fora.indexOf(p) < 0 ? cotas(p) : 0); }, 0), partes = juntas + 1, pote = nosso * juntas / B.cotas;
+    var valor = function (v) { return !v ? (real ? 'R$ 0' : 'não recebe') : real ? reais(v) : Math.floor(v).toLocaleString('pt-BR'); };
+    $('divisaobase').textContent = real ? 'Valores do resultado oficial.' : 'Exemplo em reais, com um prêmio de R$ 1 bilhão.';
+    $('pessoas').textContent = '';
+    B.pessoas.concat(de.quem).sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); }).forEach(function (p) {
+      var ela = p === de.quem, so = fora.indexOf(p) >= 0, n = ela ? 1 : cotas(p), tr = el('tr'), th = el('th', '', p); th.scope = 'row';
+      if (ela || so || n > 1) th.append(el('small', '', ela ? 'tem jogo próprio' : so ? 'não divide com a ' + de.quem : n + ' cotas'));
+      tr.append(th, el('td', '', valor(so ? nosso * n / B.cotas : pote * n / partes)), el('td', '', so ? 'não recebe' : valor(dela * n / partes)));
+      $('pessoas').append(tr);
+    });
+  }
 
   function aviso(t) { $('aviso').textContent = t; }
   function aviso2(t) { $('aviso2').textContent = t; }
@@ -136,16 +146,20 @@ function iniciar(B) {
       d.append(c, ns); return d;
     }
     // Jogos de fora do bolão: aparecem à parte e não entram no valor por cota.
-    var extra = [], extraBom = null; $('parceiros').textContent = '';
+    var extra = [], extraBom = null, premioDela = 0; $('parceiros').textContent = '';
     (B.parceiros || []).forEach(function (j) {
       var hits = j.n.filter(function (x) { return dez.indexOf(x) >= 0; }).length, p = premiosDoJogo(j.n.length, hits), ns = el('div', 'bolas');
       j.n.forEach(function (x) { ns.append(bola(x, dez.indexOf(x) >= 0 ? 'hit' : completo ? 'fora' : '')); });
       $('parceiros').append(linha(j.nome + ', ' + reais(j.preco).replace(',00', ''), hits, plural(hits, 'acerto', 'acertos') + (NOMES[hits] ? ', ' + NOMES[hits] + '!' : ''), ns));
       if (!tem) return;
       var v = oficial && oficial.premios, soma = [6, 5, 4].reduce(function (s, f) { return s + (p[f] || 0) * (v ? v[f] || 0 : 0); }, 0);
+      premioDela += soma;
       extra.push('O jogo ' + j.dona + ' teve ' + plural(hits, 'acerto', 'acertos') + (soma ? ', prêmio total de ' + reais(soma) : '') + '.');
       if (hits >= 4 && completo) extraBom = 'O jogo ' + j.dona + ' ' + (teste ? 'teria dado ' : 'deu ') + NOMES[hits] + '!';
     });
+
+    var pv = oficial && oficial.premios, nosso = pv ? [6, 5, 4].reduce(function (s, f) { return s + ganhou[f] * (pv[f] || 0); }, 0) : 0;
+    if (nosso || premioDela) dividir(nosso, premioDela, true); else dividir(B.premioEstimado, B.premioEstimado, false);
 
     var st, de;
     if (completo) {
@@ -176,7 +190,7 @@ function iniciar(B) {
       var v = oficial && oficial.premios, ok = v && [6, 5, 4].every(function (f) { return !ganhou[f] || v[f] > 0; });
       if (ok) {
         var total = [6, 5, 4].reduce(function (s, f) { return s + ganhou[f] * (v[f] || 0); }, 0);
-        pr.append(el('strong', '', reais(total / B.cotas)), el('span', '', 'para cada cota. ' + partes.join(', ') + '. Total de ' + reais(total) + ', dividido por ' + B.cotas + ' cotas.'));
+        pr.append(el('strong', '', reais(total / B.cotas)), el('span', '', 'para cada cota. ' + partes.join(', ') + '. Total de ' + reais(total) + ', dividido por ' + B.cotas + ' cotas, antes da parte ' + B.parceiros[0].dona + '. O valor de cada uma está em Grupo.'));
       } else pr.append(el('strong', 'texto', partes.join(', ')), el('span', '', 'O valor por cota aparece quando a Caixa publicar os prêmios.'));
     }
   }
