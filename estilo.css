@@ -138,6 +138,9 @@ figcaption span{color:var(--suave);grid-column:1/-1}
 figure img{width:100%;height:auto;display:block;border-radius:14px}
 
 /* grupo */
+#pessoas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:28px}
+#pessoas li{padding:12px 0;border-bottom:1px solid var(--linha);white-space:nowrap}
+#pessoas small{color:var(--ouro);font-size:14px;margin-left:4px}
 .casos{display:grid;gap:22px;margin:14px 0 30px}.casos h4{font:600 17px/1.35 Figtree;color:var(--ouro);margin:0 0 4px}.casos p{color:var(--claro);margin:0;max-width:52ch}
 .divisao caption{text-align:left;color:var(--suave);font-size:15px;padding-bottom:6px}
 .divisao thead th{font-size:14px;line-height:1.25;color:var(--suave);vertical-align:bottom;padding:8px 0}.divisao th+th,.divisao td{text-align:right;padding-left:10px}
@@ -192,7 +195,10 @@ td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .app .jogo:last-child{border-bottom:0}
 .app .valor.ativa:not(.oculta){min-height:calc(100svh - var(--cima) - var(--base) - 48px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:80px}
 .app .quantia{font-size:calc(var(--L)*.155);margin-bottom:14px}
-.app .gente,.app .registro{padding-top:8px}.app .registro dl{padding-top:12px}
+.app #pessoas{grid-template-columns:1fr 1fr;column-gap:22px}
+.app .segs[data-grupo=premio]{gap:min(26px,5vw);white-space:nowrap}
+@media(max-width:379px){.app .segs[data-grupo=premio]{gap:14px}.app .segs[data-grupo=premio] button{font-size:15px}}
+.app .gente,.app .partilha,.app .registro{padding-top:8px}.app .registro dl{padding-top:12px}
 
 /* ajustes */
 #ajustes,#novosonho{border:0;padding:0;color:var(--claro);background:var(--folha);width:min(100vw,430px);max-width:none;margin:auto auto 0;border-radius:22px 22px 0 0;padding:20px 22px calc(26px + var(--sb))}
@@ -307,6 +313,9 @@ html.app #aviso2:empty{display:none}
 /* grupo: tudo na mesma tela */
 html.app .gente.oculta{display:block}html.app .registro.oculta,html.app .registro{display:grid}html.app .registro .oculta{display:block}
 html.app #conteudo .gente{padding-top:8px;padding-bottom:36px}
+html.app #conteudo .partilha.ativa:not(.oculta){padding-top:30px}
+html.app #pessoas{grid-template-columns:repeat(5,1fr);column-gap:28px}
+html.app .segs[data-grupo=premio]{gap:34px}
 html.app .registro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:72px}
 html.app #conteudo .registro h3{display:block;font:500 38px/1.1 Bodoni,serif;letter-spacing:-.015em}
 html.app .registro dl{display:grid;grid-template-columns:auto 1fr;column-gap:26px;padding-top:4px}
@@ -316,6 +325,7 @@ html.app #ajustes,html.app #novosonho{margin:auto;border-radius:22px;width:460px
 @keyframes subir{from{opacity:0;transform:translateY(16px)}}
 }
 @media(min-width:900px) and (max-width:1199px){
+html.app #pessoas{grid-template-columns:repeat(4,1fr)}
 html.app{--menu:184px;--lado:40px}
 html.app .dupla,html.app .registro{grid-template-columns:minmax(0,1fr)}
 html.app .principal .bola{--d:min(58px,calc((100vw - 380px)/10))}
