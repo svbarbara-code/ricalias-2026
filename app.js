@@ -266,6 +266,17 @@ function iniciar(B) {
   $('conferir').addEventListener('click', function () { buscar(true); });
   $('limpar').addEventListener('click', function () { marcas = []; aviso2(''); guardar(); desenhar(); });
   $('teste').hidden = !teste;
+  // Quem ganhou no Brasil: vem pronto em dados.mts, não muda mais.
+  if (!teste && B.resultado && B.resultado.ganhadores) {
+    var R = B.resultado, ra = $('rateio'), t = el('h3', '', 'Quem ganhou no Brasil'), ul = el('ul'); t.id = 'h-rateio';
+    [6, 5, 4].forEach(function (f) {
+      var li = el('li'), q = el('div');
+      q.append(el('b', '', NOMES[f][0].toUpperCase() + NOMES[f].slice(1)), el('span', '', R.ganhadores[f].toLocaleString('pt-BR') + ' apostas'));
+      li.append(q, el('strong', '', reais(R.premios[f]))); ul.append(li);
+    });
+    ra.append(t, ul, el('p', 'fino', 'Valor para cada aposta. A sena saiu para ' + R.cidades.slice(0, -1).join(', ') + ' e ' + R.cidades[R.cidades.length - 1] + '.'));
+    ra.hidden = false;
+  }
   desenhar();
   function ciclo() {
     if (document.hidden) return;

@@ -353,3 +353,14 @@ html.app .passos{grid-template-columns:1fr 1fr}html.app .passos li:nth-child(2):
 @media(min-width:1900px){html.app{--lado:max(56px,calc((100vw - var(--menu) - 1440px)/2))}html.app body{font-size:20px}html.app .jogo .bolas{width:410px}html.app .jogo .bola{--d:52px}html.app .principal .bola{--d:104px}}
 /* dentro do simulador (celular.html) */
 html.sim{--st:54px;--sb:26px;scrollbar-width:none}
+
+/* Resultado oficial: ganhadores e valores */
+.rateio{width:100%;max-width:520px;margin-top:36px;text-align:left}
+.rateio h3{margin:0 0 6px}
+.rateio ul{list-style:none;margin:0;padding:0}
+.rateio li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.rateio li div{display:flex;flex-direction:column}
+.rateio li span{color:var(--suave);font-size:15px}
+.rateio li strong{color:var(--ouro);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rateio .fino{margin-top:14px}
+@media(min-width:900px){.rateio{background:var(--folha);border-radius:22px;padding:24px 30px 20px;margin-top:32px}}
