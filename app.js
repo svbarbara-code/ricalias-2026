@@ -272,6 +272,18 @@ function iniciar(B) {
     if (!oficial && !marcas.length) desenhar();
     if (teste || Date.now() >= inicio) buscar(false);
   }
+  // Durante o sorteio: cada bola publicada em sorteio.json (só os números) entra sozinha.
+  async function aoVivo() {
+    if (teste || oficial || document.hidden || Date.now() < inicio) return;
+    try {
+      var j = await (await fetch('sorteio.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      var d = (j.concurso === concurso && j.dezenas || []).filter(function (n) { return Number.isInteger(n) && n >= 1 && n <= 60; }).slice(0, 6);
+      if (oficial || !d.length) return;
+      var novas = d.filter(function (n) { return marcas.indexOf(n) < 0; });
+      if (novas.length || d.length === 6 && d.join() !== marcas.join()) { marcas = d.concat(marcas.filter(function (n) { return d.indexOf(n) < 0; })).slice(0, 6); guardar(); desenhar(); }
+    } catch (e) {}
+  }
+  aoVivo(); setInterval(aoVivo, 12000);
   ciclo(); setInterval(ciclo, 60000);
   document.addEventListener('visibilitychange', ciclo);
 }
